@@ -1,0 +1,43 @@
+#1. Installer Java
+sudo apt update
+sudo apt install -y openjdk-21-jdk
+
+#2. Télécharger Kafka
+cd ~
+wget https://archive.apache.org/dist/kafka/3.8.0/kafka_2.13-3.8.0.tgz
+
+#3. Extraire et déplacer
+tar -xzf kafka_2.13-3.8.0.tgz
+sudo mv kafka_2.13-3.8.0 /opt/kafka
+
+#4. Lancer Zookeeper (Terminal 1)
+/opt/kafka/bin/zookeeper-server-start.sh /opt/kafka/config/zookeeper.properties
+
+#5. Lancer Kafka (Terminal 2)
+/opt/kafka/bin/kafka-server-start.sh /opt/kafka/config/server.properties
+
+#6. Créer le topic (Terminal 3)
+/opt/kafka/bin/kafka-topics.sh --create --topic reddit-comments \
+  --bootstrap-server localhost:9092 \
+  --partitions 1 --replication-factor 1
+
+
+
+
+
+Étape 1 — Installer PostgreSQL
+bashsudo apt update
+sudo apt install -y postgresql postgresql-contrib
+
+Étape 2 — Démarrer PostgreSQL
+bashsudo systemctl start postgresql
+sudo systemctl enable postgresql  # démarre automatiquement au boot
+
+Étape 3 — Créer la base de données
+bashsudo -u postgres psql -c "CREATE DATABASE mlops;"
+
+Étape 4 — Définir le mot de passe
+bashsudo -u postgres psql -c "ALTER USER postgres PASSWORD 'postgres';"
+
+Étape 5 — Vérifier que tout fonctionne
+bashsudo -u postgres psql -c "\l"
